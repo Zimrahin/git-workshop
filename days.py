@@ -1,19 +1,16 @@
-def is_leap(year):
-    if year % 100 == 0:
-        return year % 400 == 0
-    return year % 4 == 0
-
-
-def days_between(start, end):
+def count(start,end):
     total = 0
-    for year in range(start, end):
-        total += 366 if is_leap(year) else 365
+    for year in range(start,end):
+        for month in range(1, 13):
+            if month == 2:
+                if year % 4 == 0:
+                    total += 29
+                else:
+                    total += 28
+            elif month in [4, 6, 9, 11]:
+                total += 30
+            else:
+                total += 31
     return total
 
-
-def leap_years(start, end):
-    return [y for y in range(start, end) if is_leap(y)]
-
-
-print(days_between(1900, 2000))
-print(leap_years(1896, 1912))
+print(count(1900,2000))

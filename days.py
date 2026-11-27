@@ -11,4 +11,9 @@ def days_between(start, end):
     return total
 
 
+def leap_years(start, end):
+    return [y for y in range(start, end) if is_leap(y)]
+
+
 print(days_between(1900, 2000))
+print(leap_years(1896, 1912))

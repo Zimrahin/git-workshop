@@ -1,4 +1,4 @@
-def count(start,end):
+def days_between(start,end):
     total = 0
     for year in range(start,end):
         for month in range(1, 13):
@@ -13,4 +13,4 @@ def count(start,end):
                 total += 31
     return total
 
-print(count(1900,2000))
+print(days_between(1900,2000))
